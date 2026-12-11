@@ -57,7 +57,7 @@ export default function NotFound() {
       </main>
 
       <footer className="border-t border-[#c5a880]/20 py-4 px-6 text-center text-xs text-zinc-500">
-        &copy; {new Date().getFullYear()} Knox &amp; Associates. Barristers, Solicitors &amp; Arbitrators · Lagos, Nigeria.
+        &copy; {new Date().getFullYear()} Knox &amp; Associates. Barristers &amp; Solicitors.
       </footer>
     </div>
   );

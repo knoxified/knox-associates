@@ -52,7 +52,6 @@ export default function Footer() {
             {NAV.map((n) => (
               <li key={n.href}><Link href={n.href} className="hover:text-[var(--accent-gold)]">{n.label}</Link></li>
             ))}
-            <li><Link href="/pro-bono" className="hover:text-[var(--accent-gold)]">Pro Bono</Link></li>
           </ul>
         </div>
 

@@ -1,11 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Award, Quote } from 'lucide-react';
+import { ArrowRight, Award, Quote, MessageCircle } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Footer from '../components/Footer';
 import PracticeIcon from '../components/PracticeIcon';
-import { SITE, ENQUIRY_HREF } from '../lib/site';
+import { SITE, ENQUIRY_HREF, whatsappHref } from '../lib/site';
 import { PRACTICES } from '../lib/data/practices';
 import { ATTORNEYS } from '../lib/data/attorneys';
 import { INSIGHTS } from '../lib/data/insights';
@@ -14,7 +14,26 @@ const eyebrow = 'font-sans-legal text-xs uppercase tracking-widest text-[var(--a
 const h2 = 'font-cinzel text-3xl font-bold text-white sm:text-4xl';
 const more = 'inline-flex items-center gap-2 font-sans-legal text-xs font-bold uppercase tracking-wider text-[var(--accent-gold)] hover:text-[var(--accent-gold-light)]';
 
+const SITUATIONS: { text: string; area: string }[] = [
+  { text: 'I or a relative has been arrested or invited by the police', area: 'criminal' },
+  { text: 'Someone owes me money, or I have a problem with a landlord or tenant', area: 'civil' },
+  { text: 'I want to register a company, business name or NGO', area: 'corporate' },
+  { text: 'I am buying, selling or leasing land or a house', area: 'property' },
+  { text: 'I want to protect my brand name, logo, music or invention', area: 'ip' },
+  { text: 'I have a contract to sign as an artist, athlete, creator or gamer', area: 'entertainment' },
+  { text: 'I need a will, or a loved one has died', area: 'estates' },
+  { text: 'I am facing divorce or a child custody issue', area: 'family' },
+  { text: 'My rights have been violated, or my data has been misused', area: 'human-rights' },
+];
+
+const STEPS = [
+  { n: '01', title: 'Tell us what is happening', body: 'Message us on WhatsApp, call, email or use the enquiry form. A few lines is enough to start.' },
+  { n: '02', title: 'We review and advise', body: 'We look at your matter, tell you whether we can act, and explain your options in plain language.' },
+  { n: '03', title: 'Scope and fees in writing', body: 'Before we take action, we agree the work and the fees with you in writing, so there are no surprises.' },
+];
+
 export default function HomePage() {
+  const wa = whatsappHref();
   const leaders = ATTORNEYS.slice(0, 3);
   const latest = INSIGHTS.slice(0, 3);
 
@@ -61,6 +80,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        {leaders.length > 0 && (
         <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-6 border-b border-[var(--border-subtle)] pb-10 md:flex-row md:items-end">
@@ -86,6 +106,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        )}
 
         {SITE.testimonials.length > 0 && (
           <section className="border-b border-[var(--border-subtle)] py-20">
@@ -101,6 +122,45 @@ export default function HomePage() {
           </section>
         )}
 
+        <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-20 md:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl border-b border-[var(--border-subtle)] pb-10">
+              <div className={eyebrow}>Not sure where to start?</div>
+              <h2 className={`mt-2 ${h2}`}>How Can We Help?</h2>
+              <p className="mt-4 font-sans-legal text-sm leading-relaxed text-[var(--text-secondary)]">Pick the situation closest to yours and we will point you to the right area of law.</p>
+            </div>
+            <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {SITUATIONS.map((x) => (
+                <li key={x.text}>
+                  <Link href={`/practice-areas/${x.area}/`} className="group flex h-full items-start justify-between gap-4 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5 font-sans-legal text-sm leading-relaxed text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)]">
+                    <span>{x.text}</span>
+                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="border-b border-[var(--border-subtle)] py-20 md:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl border-b border-[var(--border-subtle)] pb-10">
+              <div className={eyebrow}>Our Approach</div>
+              <h2 className={`mt-2 ${h2}`}>How We Work</h2>
+            </div>
+            <ol className="mt-10 grid gap-6 md:grid-cols-3">
+              {STEPS.map((x) => (
+                <li key={x.n} className="space-y-3 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/80 p-7">
+                  <div className="font-cinzel text-3xl font-bold text-[var(--accent-gold)]">{x.n}</div>
+                  <h3 className="font-cinzel text-lg font-bold text-white">{x.title}</h3>
+                  <p className="font-sans-legal text-sm leading-relaxed text-[var(--text-secondary)]">{x.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {latest.length > 0 && (
         <section className="border-b border-[var(--border-subtle)] py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-6 border-b border-[var(--border-subtle)] pb-10 md:flex-row md:items-end">
@@ -124,16 +184,22 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        )}
 
         <section className="bg-[var(--bg-secondary)] py-20 md:py-24">
           <div className="mx-auto max-w-4xl space-y-6 px-4 text-center">
             <h2 className={h2}>Speak to a Lawyer</h2>
             <p className="mx-auto max-w-xl font-sans-legal text-sm leading-relaxed text-[var(--text-secondary)]">
-              Tell us about your matter and we will respond within one business day. Offices in {SITE.offices.map((o) => o.city).join(' and ')}.
+              Tell us about your matter and we will respond as soon as we can. Messaging us does not create a lawyer–client relationship.
             </p>
             <Link href={ENQUIRY_HREF} className="inline-flex items-center gap-2 rounded-sm bg-[var(--accent-gold)] px-8 py-3.5 font-sans-legal text-xs font-bold uppercase tracking-wider text-[#0b0c10] hover:bg-[var(--accent-gold-light)]">
               Request a Consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="ml-0 mt-3 inline-flex items-center gap-2 rounded-sm border border-[var(--border-prominent)] px-8 py-3.5 font-sans-legal text-xs font-bold uppercase tracking-wider text-[var(--text-primary)] hover:border-[var(--accent-gold)] sm:ml-3 sm:mt-0">
+                <MessageCircle className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" /> Chat on WhatsApp
+              </a>
+            )}
           </div>
         </section>
       </main>

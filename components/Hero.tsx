@@ -15,13 +15,13 @@ export default function Hero() {
             <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1 font-medium text-[var(--text-primary)]">
               <MapPin className="h-3 w-3 text-[var(--accent-gold)]" aria-hidden="true" />
-              {SITE.offices.map((o) => o.city).join(' · ')}
+              {SITE.offices.length ? SITE.offices.map((o) => o.city).join(' · ') : 'Nigeria'}
             </span>
           </div>
 
           <h1 className="font-cinzel text-4xl font-bold leading-[1.15] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
-            Precision in Advocacy. <br />
-            <span className="font-playfair font-normal italic text-[var(--accent-gold)]">Practical Commercial Counsel.</span>
+            Trusted Legal Counsel. <br />
+            <span className="font-playfair font-normal italic text-[var(--accent-gold)]">Clear, Practical Advice.</span>
           </h1>
 
           <p className="mx-auto max-w-2xl font-sans-legal text-base font-light leading-relaxed text-[var(--text-secondary)] sm:text-lg">

@@ -10,7 +10,8 @@ import { ATTORNEYS, getAttorney } from '../../../lib/data/attorneys';
 import { SITE } from '../../../lib/site';
 
 export const dynamicParams = false;
-export const generateStaticParams = () => ATTORNEYS.map((a) => ({ slug: a.id }));
+// Static export rejects an empty list, so a placeholder slug is used while there are no profiles; it renders the 404 page.
+export const generateStaticParams = () => (ATTORNEYS.length ? ATTORNEYS.map((a) => ({ slug: a.id })) : [{ slug: 'none' }]);
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = getAttorney((await params).slug);

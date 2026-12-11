@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Navbar from '../../components/Navbar';
+import { SITE } from '../../lib/site';
 import Footer from '../../components/Footer';
 import { Shield, Lock, FileText, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy (NDPA 2023) | Knox & Associates · Lagos, Nigeria',
+  title: 'Privacy Policy (NDPA 2023) | Knox & Associates',
   description: 'Data protection and privacy notice compliant with the Nigeria Data Protection Act (NDPA 2023) and NDPC regulations.',
 };
 
@@ -37,7 +38,7 @@ export default function PrivacyPage() {
                 1. Data Controller &amp; Statutory Framework
               </h2>
               <p>
-                This Privacy Notice is issued by <strong className="text-white">Knox &amp; Associates</strong> (referred to herein as &ldquo;the Firm&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), having its principal chambers at Kingsway Tower, 11th Floor, Alfred Rewane Road, Ikoyi, Lagos, Nigeria. 
+                This Privacy Notice is issued by <strong className="text-white">Knox &amp; Associates</strong> (referred to herein as &ldquo;the Firm&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;). 
               </p>
               <p>
                 We process personal data in strict compliance with the <strong className="text-white">Nigeria Data Protection Act (NDPA 2023)</strong>, the General Application and Implementation Directive (GAID), the Nigeria Data Protection Commission (NDPC) guidelines, and applicable international data protection frameworks including the UK GDPR for cross-border instructions.
@@ -113,7 +114,7 @@ export default function PrivacyPage() {
                 5. Cross-Border Data Transfers (Section 41, NDPA 2023)
               </h2>
               <p>
-                In international transactions, Eurobond issues, and foreign-seated arbitrations, personal data may be shared with our London Desk or co-counsel in the United Kingdom, Switzerland, or the United States. Such transfers occur strictly in compliance with Section 41 of the NDPA 2023 through Standard Contractual Clauses (SCCs) and binding confidentiality undertakings.
+                Where a matter involves another country, personal data may be shared with co-counsel or service providers outside Nigeria. Such transfers occur strictly in compliance with Section 41 of the NDPA 2023 through Standard Contractual Clauses (SCCs) and binding confidentiality undertakings.
               </p>
             </section>
 
@@ -128,8 +129,8 @@ export default function PrivacyPage() {
               <div className="text-xs font-mono text-[var(--accent-gold)]">
                 The Data Protection Officer <br />
                 Knox &amp; Associates <br />
-                Kingsway Tower, 11th Floor, Alfred Rewane Road, Ikoyi, Lagos, Nigeria <br />
-                Email: admin@knox.associates (Attn: DPO) · Copy: info@knox.associates | Tel: +234 (1) 295-0199
+                {SITE.offices[0] && <>{SITE.offices[0].address} <br /></>}
+                Email: {SITE.email} (Attn: DPO) | Tel: {SITE.phone.display}
               </div>
             </section>
 

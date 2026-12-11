@@ -5,7 +5,7 @@ import JsonLd from '../components/JsonLd';
 import MobileActionBar from '../components/MobileActionBar';
 import WhatsAppWidget from '../components/WhatsAppWidget';
 
-const TITLE = `${SITE.name} | Commercial Lawyers in Lagos, Nigeria`;
+const TITLE = `${SITE.name} | Lawyers in Nigeria`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -41,11 +41,15 @@ const legalService = {
   image: `${SITE.url}/og.png`,
   areaServed: 'NG',
   ...(sameAs.length ? { sameAs } : {}),
-  location: SITE.offices.map((o) => ({
-    '@type': 'LegalService',
-    name: `${SITE.name}, ${o.city}`,
-    address: { '@type': 'PostalAddress', streetAddress: o.address, addressRegion: o.region, addressCountry: 'NG' },
-  })),
+  ...(SITE.offices.length
+    ? {
+        location: SITE.offices.map((o) => ({
+          '@type': 'LegalService',
+          name: `${SITE.name}, ${o.city}`,
+          address: { '@type': 'PostalAddress', streetAddress: o.address, addressRegion: o.region, addressCountry: 'NG' },
+        })),
+      }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

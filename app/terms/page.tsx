@@ -4,7 +4,7 @@ import Footer from '../../components/Footer';
 import { Scale, FileText, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Terms of Engagement & Legal Notices | Knox & Associates · Lagos, Nigeria',
+  title: 'Terms of Engagement & Legal Notices | Knox & Associates',
   description: 'Terms of engagement, regulatory disclosures under RPC 2023, and SCUML AML compliance notices.',
 };
 
@@ -81,7 +81,7 @@ export default function TermsPage() {
                 4. Client Escrow Accounts (Legal Practitioners Accounts Rules)
               </h2>
               <p>
-                In compliance with the Legal Practitioners Accounts Rules, all client retainer advances, transaction escrow deposits, and settlement funds are held in segregated client trust accounts with licensed Nigerian commercial banks separate from the firm’s operating accounts. Funds are drawn down exclusively upon delivery of itemized fee notes.
+                In compliance with the Legal Practitioners Accounts Rules, all client retainer advances, transaction escrow deposits, and settlement funds, where applicable, are held in segregated client trust accounts with licensed Nigerian banks separate from the firm’s operating accounts. Funds are drawn down exclusively upon delivery of itemized fee notes.
               </p>
             </section>
 
@@ -91,7 +91,7 @@ export default function TermsPage() {
                 5. Intellectual Property in Chambers Briefs &amp; Treatises
               </h2>
               <p>
-                All legal briefs, statutory analyses, commentary on CAMA 2020 and PIA 2021 and other content on <strong className="text-white">knox.associates</strong> are the intellectual property of Knox &amp; Associates, protected under the Nigerian Copyright Act 2022 and international treaties. Reproduction without prior written authorization is prohibited.
+                All legal briefs, statutory analyses, commentary and other content on <strong className="text-white">knox.associates</strong> are the intellectual property of Knox &amp; Associates, protected under the Nigerian Copyright Act 2022 and international treaties. Reproduction without prior written authorization is prohibited.
               </p>
             </section>
 
@@ -101,7 +101,7 @@ export default function TermsPage() {
                 6. Governing Law &amp; Forum
               </h2>
               <p>
-                These terms and any dispute arising from the use of this website shall be governed exclusively by the laws of the Federal Republic of Nigeria. The High Court of Lagos State (Commercial Division) shall have exclusive jurisdiction over any proceeding arising hereunder.
+                These terms and any dispute arising from the use of this website shall be governed exclusively by the laws of the Federal Republic of Nigeria. The courts of competent jurisdiction in Nigeria shall have jurisdiction over any proceeding arising hereunder.
               </p>
             </section>
 

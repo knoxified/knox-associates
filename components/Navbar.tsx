@@ -22,8 +22,14 @@ export default function Navbar() {
       <div className="border-b border-[var(--border-subtle)]/50 bg-[var(--bg-secondary)]/90 px-4 py-2 text-xs text-[var(--text-muted)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <span className="flex items-center gap-1.5 font-sans-legal tracking-wide">
-            <MapPin className="h-3 w-3 text-[var(--accent-gold)]" aria-hidden="true" />
-            <span className="truncate">{hq.address.split(',').slice(-2).join(',').trim()}</span>
+            {hq ? (
+              <>
+                <MapPin className="h-3 w-3 text-[var(--accent-gold)]" aria-hidden="true" />
+                <span className="truncate">{hq.address.split(',').slice(-2).join(',').trim()}</span>
+              </>
+            ) : (
+              <span className="truncate">{SITE.tagline}</span>
+            )}
             {SITE.offices.length > 1 && (
               <span className="hidden md:inline">
                 {' · '}

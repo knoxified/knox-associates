@@ -22,6 +22,7 @@ export default function AttorneysPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
           <PageHeader eyebrow="Our Team" title="Partners & Lawyers" intro="Experienced counsel across our practice areas." />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {ATTORNEYS.length === 0 && <p className="font-sans-legal text-sm text-[var(--text-secondary)] md:col-span-3">Our team profiles will be published here soon. In the meantime, please get in touch and we will be glad to help.</p>}
             {ATTORNEYS.map((a) => (
               <Link key={a.id} href={`/attorneys/${a.id}/`} className="group space-y-3 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/80 p-6 transition-colors hover:border-[var(--accent-gold)]">
                 <div aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-sm border border-[var(--border-prominent)] bg-[var(--bg-primary)] font-cinzel text-xl font-bold text-[var(--accent-gold)]">{initials(a.name)}</div>

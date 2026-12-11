@@ -8,7 +8,7 @@ import { SITE, whatsappHref } from '../../lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: `Contact ${SITE.name}: offices in ${SITE.offices.map((o) => o.city).join(' and ')}, telephone, email and an online enquiry form.`,
+  description: `Contact ${SITE.name} by WhatsApp, telephone, email or our online enquiry form.`,
   alternates: { canonical: '/contact/' },
 };
 
@@ -18,7 +18,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar />
       <main id="main-content" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-        <PageHeader eyebrow="Contact" title="Get in Touch" intro="Send us a short description of your matter. We respond to enquiries within one business day." />
+        <PageHeader eyebrow="Contact" title="Get in Touch" intro="Send us a short description of your matter. We will respond as soon as we can." />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-5">
           <section id="enquiry" aria-labelledby="enquiry-h" className="rounded-sm border border-[var(--border-prominent)] bg-[var(--bg-secondary)] p-6 sm:p-8 lg:col-span-3">
@@ -47,7 +47,7 @@ export default function ContactPage() {
               <a href={`tel:${SITE.phone.tel}`} className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><Phone className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.phone.display}</a>
               <a href={`mailto:${SITE.email}`} className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><Mail className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.email}</a>
               {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><MessageCircle className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />Chat on WhatsApp</a>}
-              <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.hours}</p>
+              {SITE.hours && <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.hours}</p>}
             </div>
           </div>
         </div>

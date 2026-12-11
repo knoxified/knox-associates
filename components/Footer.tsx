@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { Scale, MapPin, Phone, Mail, Linkedin, Instagram, Facebook, Twitter } from 'lucide-react';
+import Image from 'next/image';
+import { MapPin, Phone, Mail, Linkedin, Instagram, Facebook, Twitter } from 'lucide-react';
 import { SITE, NAV, whatsappHref } from '../lib/site';
 import { PRACTICES } from '../lib/data/practices';
 
@@ -18,9 +19,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--border-prominent)] text-[var(--accent-gold)]">
-              <Scale className="h-4 w-4" aria-hidden="true" />
-            </div>
+            <Image src="/logo-mark.png" alt="" width={420} height={454} className="h-14 w-auto" />
             <span className="font-cinzel text-base font-bold tracking-wider text-[var(--text-primary)]">{SITE.nameCaps}</span>
           </div>
           <p className="max-w-xs leading-relaxed">{SITE.description}</p>

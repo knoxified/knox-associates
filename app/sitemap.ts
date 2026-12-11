@@ -8,7 +8,7 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const top = ['', '/about', '/practice-areas', ...(ATTORNEYS.length ? ['/attorneys'] : []), ...(INSIGHTS.length ? ['/insights'] : []), '/contact', '/privacy', '/terms'];
+  const top = ['', '/about', '/practice-areas', ...(ATTORNEYS.length ? ['/attorneys'] : []), ...(INSIGHTS.length ? ['/insights'] : []), '/faq', '/contact', '/privacy', '/terms'];
   return [
     ...top.map((p) => ({ url: `${SITE.url}${p}${p ? '/' : ''}`, lastModified: now, priority: p === '' ? 1 : 0.7 })),
     ...PRACTICES.map((p) => ({ url: `${SITE.url}/practice-areas/${p.id}/`, lastModified: now, priority: 0.8 })),

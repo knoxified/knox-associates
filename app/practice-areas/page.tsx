@@ -10,7 +10,7 @@ import { PRACTICES } from '../../lib/data/practices';
 
 export const metadata: Metadata = {
   title: 'Practice Areas',
-  description: 'Corporate and M&A, energy and petroleum, banking and finance, litigation and arbitration, regulatory and private client work across Nigeria.',
+  description: 'Criminal, corporate, civil and debt recovery, property, entertainment, intellectual property, wills and probate, data protection, family and human rights law in Nigeria.',
   alternates: { canonical: '/practice-areas/' },
 };
 
@@ -20,7 +20,7 @@ export default function PracticeAreasPage() {
       <Navbar />
       <main id="main-content">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-          <PageHeader eyebrow="Practice Areas" title="What We Do" intro="Select an area to see our approach, the legislation we work with and the clients we act for." />
+          <PageHeader eyebrow="Practice Areas" title="What We Do" intro="Select an area to see the matters we handle, the laws that apply and who we help." />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {PRACTICES.map((p) => (
               <Link key={p.id} href={`/practice-areas/${p.id}/`} className="group flex gap-5 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/80 p-7 transition-colors hover:border-[var(--accent-gold)]">

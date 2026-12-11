@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Scale, Menu, X, Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
+import { Menu, X, Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
 import { SITE, NAV, ENQUIRY_HREF } from '../lib/site';
 
 export default function Navbar() {
@@ -54,9 +55,7 @@ export default function Navbar() {
 
       <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-3 rounded-sm p-1 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent-gold)]">
-          <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--border-prominent)] bg-[var(--bg-secondary)] text-[var(--accent-gold)] transition-colors group-hover:border-[var(--accent-gold)]">
-            <Scale className="h-5 w-5" aria-hidden="true" />
-          </div>
+          <Image src="/logo-mark.png" alt="" width={420} height={454} priority className="h-12 w-auto" />
           <div>
             <span className="block font-cinzel text-lg font-bold tracking-wider text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-gold)] sm:text-xl">
               {SITE.nameCaps}

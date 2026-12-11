@@ -39,6 +39,7 @@ const legalService = {
   telephone: SITE.phone.tel,
   email: SITE.email,
   image: `${SITE.url}/og.png`,
+  logo: `${SITE.url}/logo.png`,
   areaServed: 'NG',
   ...(sameAs.length ? { sameAs } : {}),
   ...(SITE.offices.length

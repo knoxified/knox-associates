@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Award, Quote, MessageCircle } from 'lucide-react';
+import { ArrowRight, Award, Quote, MessageCircle, ShieldCheck, Scale, Clock } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import Footer from '../components/Footer';
@@ -55,6 +55,21 @@ export default function HomePage() {
             </ul>
           </section>
         )}
+
+        <section aria-label="Why clients choose us" className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+          <ul className="mx-auto grid max-w-7xl gap-px px-4 py-6 font-sans-legal text-xs text-[var(--text-secondary)] sm:grid-cols-3 sm:px-6 lg:px-8">
+            {[
+              { Icon: ShieldCheck, t: 'Confidential and professional', d: 'Your matter stays between you and us.' },
+              { Icon: Scale, t: 'Plain-language advice', d: 'Clear options, not legal jargon.' },
+              { Icon: Clock, t: 'Easy to reach', d: 'WhatsApp, phone, email or the enquiry form.' },
+            ].map(({ Icon, t, d }) => (
+              <li key={t} className="flex items-start gap-3 p-3">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />
+                <span><strong className="block text-[var(--text-primary)]">{t}</strong>{d}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="border-b border-[var(--border-subtle)] py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -147,6 +162,7 @@ export default function HomePage() {
             <div className="max-w-2xl border-b border-[var(--border-subtle)] pb-10">
               <div className={eyebrow}>Our Approach</div>
               <h2 className={`mt-2 ${h2}`}>How We Work</h2>
+              <p className="mt-4 font-sans-legal text-sm"><Link href="/faq" className={more}>Read our FAQ <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>
             </div>
             <ol className="mt-10 grid gap-6 md:grid-cols-3">
               {STEPS.map((x) => (

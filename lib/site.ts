@@ -41,6 +41,7 @@ export const NAV = [
   // Team and insights appear only once the firm has real profiles / articles (see lib/data).
   ...(ATTORNEYS.length ? [{ href: '/attorneys', label: 'Our Team' }] : []),
   ...(INSIGHTS.length ? [{ href: '/insights', label: 'Insights' }] : []),
+  { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
 ];
 

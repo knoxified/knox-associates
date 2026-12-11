@@ -12,7 +12,7 @@ export const SITE = {
   description:
     'Nigerian commercial law firm in Ikoyi, Lagos advising on corporate and M&A, energy and petroleum, banking and finance, and commercial litigation and arbitration.', // CLIENT
   phone: { display: '+234 (1) 295-0199', tel: '+23412950199' }, // CLIENT
-  whatsapp: '', // CLIENT: digits only with country code, e.g. '2348012345678'. Empty hides the WhatsApp buttons.
+  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP || '').replace(/\D/g, ''), // CLIENT: digits only with country code, e.g. '2348012345678'. Set here or via the NEXT_PUBLIC_WHATSAPP build variable. Empty hides all WhatsApp buttons and the widget.
   email: 'info@knox.associates', // CLIENT
   careersEmail: 'info@knox.associates', // CLIENT (shown on careers page; delivery address lives in wrangler.jsonc)
   offices: [

@@ -3,6 +3,7 @@ import './globals.css';
 import { SITE } from '../lib/site';
 import JsonLd from '../components/JsonLd';
 import MobileActionBar from '../components/MobileActionBar';
+import WhatsAppWidget from '../components/WhatsAppWidget';
 
 const TITLE = `${SITE.name} | Commercial Lawyers in Lagos, Nigeria`;
 
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <MobileActionBar />
+        <WhatsAppWidget />
       </body>
     </html>
   );

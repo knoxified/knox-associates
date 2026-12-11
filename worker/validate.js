@@ -2,7 +2,8 @@
 /** Pure validation for the contact endpoint, kept separate so it can be unit tested. */
 
 export const PRACTICE_IDS = new Set([
-  '', 'ma', 'energy', 'litigation', 'banking', 'regulatory', 'wealth',
+  '', 'criminal', 'corporate', 'civil', 'property', 'entertainment', 'ip', 'estates',
+  'data-privacy', 'family', 'human-rights',
 ]); // keep in sync with lib/data/practices.ts (a test enforces this)
 
 export const ROLE_IDS = new Set(['pupillage', 'associate', 'clerkship', 'other']);

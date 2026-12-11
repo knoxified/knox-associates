@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validate, makeRef, PRACTICE_IDS } from './validate.js';
 
-const good = { name: 'Ada Obi', email: 'ada@example.com', message: 'We need help with an acquisition.', consent: 'on', practice: 'ma' };
+const good = { name: 'Ada Obi', email: 'ada@example.com', message: 'We need help with a custody matter.', consent: 'on', practice: 'family' };
 
 test('accepts a valid enquiry', () => {
   const r = validate(good);

@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
+import { withSocial } from '../../lib/seo';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import { Scale, FileText, AlertTriangle, ShieldCheck } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Terms of Engagement & Legal Notices | Knox & Associates',
-  description: 'Terms of engagement, regulatory disclosures under RPC 2023, and SCUML AML compliance notices.',
-};
+export const metadata: Metadata = withSocial({
+  title: 'Terms of Engagement & Legal Notices',
+  description: 'Terms of engagement and regulatory notices for clients and visitors of Knox & Associates.',
+  alternates: { canonical: '/terms/' },
+});
 
 export default function TermsPage() {
   return (

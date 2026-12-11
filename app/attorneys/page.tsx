@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withSocial } from '../../lib/seo';
 import Link from 'next/link';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -6,11 +7,12 @@ import PageHeader from '../../components/PageHeader';
 import EnquiryCta from '../../components/EnquiryCta';
 import { ATTORNEYS } from '../../lib/data/attorneys';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
+  robots: ATTORNEYS.length ? undefined : { index: false, follow: true }, // keep the empty page out of search until it has profiles,
   title: 'Our Team',
   description: 'Meet the partners and lawyers of the firm: their experience, qualifications and areas of focus.',
   alternates: { canonical: '/attorneys/' },
-};
+});
 
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 

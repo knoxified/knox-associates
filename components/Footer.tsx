@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <Image src="/logo-mark.png" alt="" width={420} height={454} className="h-14 w-auto" />
+            <Image src="/logo-mark-sm.webp" alt="" width={144} height={156} className="h-14 w-auto" />
             <span className="font-cinzel text-base font-bold tracking-wider text-[var(--text-primary)]">{SITE.nameCaps}</span>
           </div>
           <p className="max-w-xs leading-relaxed">{SITE.description}</p>

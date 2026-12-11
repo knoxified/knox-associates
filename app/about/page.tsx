@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withSocial } from '../../lib/seo';
 import { MessageCircle, ShieldCheck, Scale, Users } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -6,11 +7,11 @@ import PageHeader from '../../components/PageHeader';
 import EnquiryCta from '../../components/EnquiryCta';
 import { SITE } from '../../lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'About the Firm',
   description: `About ${SITE.name}: a full-service Nigerian law firm advising individuals and businesses across criminal, corporate, civil, property, entertainment, intellectual property, family and human rights matters.`,
   alternates: { canonical: '/about/' },
-};
+});
 
 const VALUES = [
   { Icon: Scale, title: 'Sound, practical advice', body: 'We explain where you stand under Nigerian law, what your options are and what each is likely to involve, in plain language.' },

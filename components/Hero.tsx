@@ -11,7 +11,7 @@ export default function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/4 h-[350px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-gold)]/5 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl space-y-8 text-center">
-          <Image src="/logo-mark.png" alt={`${SITE.name} emblem`} width={420} height={454} priority className="mx-auto h-28 w-auto sm:h-36" />
+          <Image src="/logo-mark.webp" alt={`${SITE.name} emblem`} width={360} height={389} priority className="mx-auto h-28 w-auto sm:h-36" />
           <div className="inline-flex flex-wrap items-center justify-center gap-2 border-b border-[var(--border-prominent)] pb-3 font-sans-legal text-xs text-[var(--text-secondary)]">
             <span className="font-cinzel font-semibold uppercase tracking-widest text-[var(--accent-gold)]">{SITE.name}</span>
             <span aria-hidden="true">·</span>

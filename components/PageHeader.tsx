@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import JsonLd from './JsonLd';
+import { SITE } from '../lib/site';
 
 interface Crumb { label: string; href?: string }
 
@@ -9,6 +11,20 @@ export default function PageHeader({
 }: { eyebrow?: string; title: string; intro?: string; crumbs?: Crumb[] }) {
   return (
     <div className="max-w-3xl space-y-4">
+      {crumbs && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: crumbs.map((c, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: c.label,
+              ...(c.href ? { item: `${SITE.url}${c.href === '/' ? '' : c.href}` } : {}),
+            })),
+          }}
+        />
+      )}
       {crumbs && (
         <nav aria-label="Breadcrumb" className="font-sans-legal text-[11px] text-[var(--text-muted)]">
           <ol className="flex flex-wrap items-center gap-1">

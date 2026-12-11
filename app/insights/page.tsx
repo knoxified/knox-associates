@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
+import { withSocial } from '../../lib/seo';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import PageHeader from '../../components/PageHeader';
 import InsightsList from '../../components/InsightsList';
 import { INSIGHTS } from '../../lib/data/insights';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
+  robots: INSIGHTS.length ? undefined : { index: false, follow: true }, // keep the empty page out of search until it has articles,
   title: 'Insights',
-  description: 'Legal analysis and commentary from our lawyers on Nigerian corporate, energy, finance and dispute resolution developments.',
+  description: 'Legal articles and guides from Knox & Associates on Nigerian law.',
   alternates: { canonical: '/insights/' },
-};
+});
 
 export default function InsightsPage() {
   return (

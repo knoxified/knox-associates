@@ -55,7 +55,7 @@ export default function Navbar() {
 
       <nav aria-label="Main" className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-3 rounded-sm p-1 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent-gold)]">
-          <Image src="/logo-mark.png" alt="" width={420} height={454} priority className="h-12 w-auto" />
+          <Image src="/logo-mark-sm.webp" alt="" width={144} height={156} priority className="h-12 w-auto" />
           <div>
             <span className="block font-cinzel text-lg font-bold tracking-wider text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-gold)] sm:text-xl">
               {SITE.nameCaps}

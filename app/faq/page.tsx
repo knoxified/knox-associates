@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withSocial } from '../../lib/seo';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import PageHeader from '../../components/PageHeader';
@@ -6,11 +7,11 @@ import EnquiryCta from '../../components/EnquiryCta';
 import { FAQS } from '../../lib/data/faqs';
 import { SITE } from '../../lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Frequently Asked Questions',
   description: `Answers to common questions about working with ${SITE.name}: areas of practice, how to get started, fees, confidentiality and what to do if you or a relative is arrested.`,
   alternates: { canonical: '/faq/' },
-};
+});
 
 const jsonLd = {
   '@context': 'https://schema.org',

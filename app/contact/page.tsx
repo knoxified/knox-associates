@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withSocial } from '../../lib/seo';
 import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
@@ -6,11 +7,11 @@ import PageHeader from '../../components/PageHeader';
 import ContactForm from '../../components/ContactForm';
 import { SITE, whatsappHref } from '../../lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: 'Contact Us',
   description: `Contact ${SITE.name} by WhatsApp, telephone, email or our online enquiry form.`,
   alternates: { canonical: '/contact/' },
-};
+});
 
 export default function ContactPage() {
   const wa = whatsappHref();

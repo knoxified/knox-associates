@@ -4,8 +4,9 @@ import { SITE } from '../lib/site';
 import JsonLd from '../components/JsonLd';
 import MobileActionBar from '../components/MobileActionBar';
 import WhatsAppWidget from '../components/WhatsAppWidget';
+import { PRACTICES } from '../lib/data/practices';
 
-const TITLE = `${SITE.name} | Lawyers in Nigeria`;
+const TITLE = `${SITE.name} | Criminal, Corporate, Property & Family Lawyers in Nigeria`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -29,6 +30,16 @@ export const viewport: Viewport = { themeColor: '#0b0c10', width: 'device-width'
 
 const sameAs = Object.values(SITE.social).filter(Boolean);
 
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  url: SITE.url,
+  name: SITE.name,
+  inLanguage: 'en-NG',
+  publisher: { '@id': `${SITE.url}/#firm` },
+};
+
 const legalService = {
   '@context': 'https://schema.org',
   '@type': 'LegalService',
@@ -39,8 +50,17 @@ const legalService = {
   telephone: SITE.phone.tel,
   email: SITE.email,
   image: `${SITE.url}/og.png`,
-  logo: `${SITE.url}/logo.png`,
-  areaServed: 'NG',
+  logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png`, width: 760, height: 582 },
+  areaServed: { '@type': 'Country', name: 'Nigeria' },
+  knowsAbout: PRACTICES.map((p) => p.title),
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.phone.tel, email: SITE.email, areaServed: 'NG', availableLanguage: 'English' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Legal services',
+    itemListElement: PRACTICES.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.title, url: `${SITE.url}/practice-areas/${p.id}/` } })),
+  },
   ...(sameAs.length ? { sameAs } : {}),
   ...(SITE.offices.length
     ? {
@@ -66,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
         <JsonLd data={legalService} />
+        <JsonLd data={website} />
       </head>
       <body className="bg-[#0c0d10] pb-16 text-[#f4f3ef] antialiased selection:bg-[#c5a880] selection:text-[#0c0d10] md:pb-0">
         <a

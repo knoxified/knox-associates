@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { withSocial } from '../../lib/seo';
 import Navbar from '../../components/Navbar';
 import { SITE } from '../../lib/site';
 import Footer from '../../components/Footer';
 import { Shield, Lock, FileText, CheckCircle2 } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy (NDPA 2023) | Knox & Associates',
-  description: 'Data protection and privacy notice compliant with the Nigeria Data Protection Act (NDPA 2023) and NDPC regulations.',
-};
+export const metadata: Metadata = withSocial({
+  title: 'Privacy Policy',
+  description: 'How Knox & Associates collects, uses and protects personal data under the Nigeria Data Protection Act 2023 (NDPA).',
+  alternates: { canonical: '/privacy/' },
+});
 
 export default function PrivacyPage() {
   return (

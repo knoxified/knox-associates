@@ -45,8 +45,7 @@ export default async function PracticePage({ params }: { params: Promise<{ slug:
 
   const wa = whatsappHref(`Hello ${SITE.name}, I would like to make an enquiry about ${p.title}.`);
   // Match insights that mention one of this area's statute acronyms, e.g. "(CAMA 2020)" -> "CAMA".
-  const acronyms = p.statutes.map((x) => x.match(/\(([A-Z]{2,7})\b/)?.[1]).filter((x): x is string => !!x);
-  const related = INSIGHTS.filter((i) => acronyms.some((a) => `${i.title} ${i.abstract} ${i.citation}`.includes(a))).slice(0, 2);
+  const related = INSIGHTS.filter((i) => i.sector === p.id).slice(0, 2);
 
   const neighbours = (RELATED[p.id] ?? []).map((id) => getPractice(id)).filter((x): x is NonNullable<typeof x> => !!x);
 

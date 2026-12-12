@@ -182,7 +182,7 @@ export default function HomePage() {
             <div className="flex flex-col justify-between gap-6 border-b border-[var(--border-subtle)] pb-10 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <div className={eyebrow}>Insights</div>
-                <h2 className={`mt-2 ${h2}`}>Latest Thinking</h2>
+                <h2 className={`mt-2 ${h2}`}>Real Cases, Real Lessons</h2>
               </div>
               <Link href="/insights" className={more}>All insights <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>

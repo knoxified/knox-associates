@@ -8,8 +8,8 @@ import { INSIGHTS } from '../../lib/data/insights';
 
 export const metadata: Metadata = withSocial({
   robots: INSIGHTS.length ? undefined : { index: false, follow: true }, // keep the empty page out of search until it has articles,
-  title: 'Insights',
-  description: 'Stories from real Nigerian cases, with plain-language advice on the law and what could have been done, from Knox & Associates.',
+  title: 'Why You Need a Good Lawyer',
+  description: 'Real Nigerian cases told as stories, showing the moves a lawyer can make under the law to protect your position and where the other side’s case is weak.',
   alternates: { canonical: '/insights/' },
 });
 
@@ -18,7 +18,7 @@ export default function InsightsPage() {
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar />
       <main id="main-content" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-        <PageHeader eyebrow="Insights" title="Real Cases, Real Lessons" intro="Stories from publicly reported Nigerian cases, with plain-language advice on what the law says and what could have been done. General information, not legal advice." />
+        <PageHeader eyebrow="Do I Need a Lawyer?" title="Why You Need a Good Lawyer" intro="Real Nigerian cases, told as stories. In each one we show what went wrong, the moves a lawyer can make under the law to protect a person’s position, and where the other side’s case is weak. Find the story closest to your situation." />
         <div className="mt-12">{INSIGHTS.length ? <InsightsList items={INSIGHTS} /> : <p className="font-sans-legal text-sm text-[var(--text-secondary)]">Articles will be published here soon.</p>}</div>
       </main>
       <Footer />

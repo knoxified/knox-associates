@@ -22,7 +22,9 @@ export interface Insight {
   iso: string; // ISO date for search engines
   readTime: string;
   abstract: string;
+  hook: string; // "Does this sound like you?" line shown above the story
   content: string;
+  leverage: string; // "Where a lawyer changes the outcome": moves tied to the law, weak points, wider law
   laws: string[]; // "Law at a glance"
   sources: { label: string; url: string }[];
 }
@@ -36,6 +38,20 @@ const make = (d: Draft): Insight => ({ ...d, author: AUTHOR, date: 'December 202
 export const INSIGHTS: Insight[] = [
   make({
     id: 'arrested-in-place-of-his-son',
+    hook: "Has a relative been picked up by the police over someone else’s debt or dispute?",
+    leverage: `What a lawyer can do:
+1. Put the police on written notice. A letter to the officer in charge, copied to the Commissioner of Police, citing sections 7 and 8(2) of the Administration of Criminal Justice Act and section 36 of the Police Act 2020, tells them the detention is unlawful and that compensation and a public apology can follow under section 35(6) of the Constitution. A written warning is on the record, and it often changes how quickly a person is released.
+2. Count the hours. Section 35(4) and (5) of the Constitution require a person to be taken before a court within a reasonable time, which the Constitution fixes at one day where there is a court within 40 kilometres and generally two days elsewhere. A lawyer tracks the clock and acts when it runs out.
+3. Choose the fastest route. A fundamental rights application under the 2009 Enforcement Rules is decided largely on sworn written statements, so the affidavit is the case. A lawyer sets out the times, places, officers and reasons given, and attaches proof.
+4. Ask for the full set of remedies: a declaration that the arrest and detention were unlawful, compensation, an apology and an order against repetition.
+
+Where the other side is weak:
+1. The businessman used the police to press a civil claim, and against someone who was not part of the deal. Sections 7 and 8(2) of the ACJA cover both problems.
+2. The officers treated a relative as a bargaining chip. Section 36 of the Police Act 2020 forbids exactly that.
+3. Neither the businessman nor the officers answered the father’s sworn account. Facts not denied on oath are generally treated as admitted, which is why the higher courts could not fault the findings. A lawyer for the other side would have filed a counter-affidavit, or better, advised the client never to instigate the arrest.
+
+The wider law:
+Nigeria is bound by the International Covenant on Civil and Political Rights (article 9) and the African Charter on Human and Peoples’ Rights (article 6), both of which prohibit arbitrary arrest and detention. The African Charter is part of Nigerian law through the African Charter (Ratification and Enforcement) Act, so a lawyer can rely on it in a Nigerian court.`,
     sector: 'criminal',
     category: 'Criminal Law',
     title: 'Arrested in Place of His Son: What the Supreme Court Said About Proxy Arrests',
@@ -94,6 +110,20 @@ Stay calm and polite, do not sign anything you do not understand, and contact a 
   }),
   make({
     id: 'removed-as-director-without-knowing',
+    hook: "Do you own shares or sit on a company’s board, but have not checked the CAC records lately?",
+    leverage: `What a lawyer can do:
+1. Get certified true copies of everything filed and examine what lies behind it. Removing a director under section 288 of CAMA 2020 needs a valid company resolution and proper notice to the director. A lawyer checks whether a meeting was called, whether notice was given, who signed the forms and whether that person had authority.
+2. Move fast for interim orders. A court can be asked to preserve the position while the case is heard, for example by restraining further changes to directors or shareholdings. Nigerian courts apply the test in Kotoye v CBN (a serious question to be tried, and the balance of convenience), so the lawyer prepares evidence on both.
+3. Plead more than one route: a declaration that the filings and removal are void, correction of the register, damages for breach of duty, and relief for unfairly prejudicial conduct under CAMA’s protection of members.
+4. Build the proof of what you own: share certificates, the register of members, any shareholders’ agreement, evidence of money put in, dividend and bank records, and messages. The court decides on evidence.
+
+Where the other side is weak:
+1. A filing at the CAC is not a substitute for a lawful decision. If no valid resolution or notice stands behind it, the removal is open to attack.
+2. Directors owe duties of good faith to the company and its members. Quietly removing a co-owner is hard to defend as being in the company’s interest.
+3. Here the defendants did not appear, so her evidence stood unchallenged. If there was any defence, a lawyer for the company would have put it on the record at the start.
+
+The wider law:
+CAMA draws heavily on English company law, so English decisions on unfair prejudice and directors’ duties are often persuasive in Nigerian courts. Where investors are foreign, shareholders’ agreements commonly add arbitration, which a lawyer can use under the Arbitration and Mediation Act 2023 and the New York Convention, to which Nigeria is a party.`,
     sector: 'corporate',
     category: 'Corporate Law',
     title: 'She Found Out She Had Been Removed as a Director: Why You Should Check Your CAC Records',
@@ -142,6 +172,20 @@ Do not wait. Run a CAC search today, keep every message and document, and speak 
   }),
   make({
     id: 'tenant-harassed-and-police-used-ogun',
+    hook: "Is a landlord, or a tenant, threatening you with the police over rent or a tenancy?",
+    leverage: `What a lawyer can do:
+1. Write to the landlord and, where needed, to the police. The letter explains that this is a tenancy dispute, that nobody may be arrested merely for a civil wrong or breach of contract (section 8(2) of the ACJA and section 32(2) of the Police Act 2020), and that forcing a tenant out without a court order is trespass.
+2. Fix the facts. What type of tenancy is it, what rent has been paid and to what date, and which notices were or were not served? Defective notices weaken a landlord badly. If rent is owing, a lawyer can advise on paying or settling it, so the landlord loses his strongest argument.
+3. Choose the claims. Here the court dealt with violations of fundamental rights: dignity (section 34 of the Constitution), liberty (section 35) and private and family life (section 37). A lawyer can add trespass and ask for a declaration, damages, an apology and an order against repetition.
+4. Use the support that exists. As this case shows, a state Ministry of Justice citizens’ rights department can act for a tenant, and a private lawyer can work alongside such offices.
+
+Where the other side is weak:
+1. Using police in a civil dispute. The Ogun Ministry of Justice itself publicly condemned the practice in February 2026.
+2. No court order for possession. A landlord who has not given the right notices and obtained an order has no lawful basis to press the tenant out.
+3. For landlords, the lawful route was available and cheaper: proper notices, then a recovery of premises claim, then enforcement through the court’s officers. A lawyer would have advised that, and the landlord would have avoided a damages award.
+
+The wider law:
+Article 11 of the International Covenant on Economic, Social and Cultural Rights recognises the right to adequate housing, and article 17 of the ICCPR protects the home against arbitrary interference. In SERAC v Nigeria (2001), the African Commission on Human and Peoples’ Rights held that forced evictions and the destruction of homes breached the African Charter.`,
     sector: 'civil',
     category: 'Civil Law and Tenancy',
     title: 'Threatened With Police Over a Tenancy Dispute: What an Ogun Court Said',
@@ -196,6 +240,19 @@ Document everything, stay calm, and speak to a lawyer. A lawful route exists for
   }),
   make({
     id: 'plots-sold-with-forged-documents-abuja',
+    hook: "Are you about to pay for land or a house, and the seller is in a hurry?",
+    leverage: `What a lawyer can do:
+1. Verify, not trust. A lawyer searches the land registry for the plot, traces the chain of ownership, confirms that the person named on the documents is the seller or has authority to sell, and checks the survey plan. Nigerian courts take proof of title seriously. The recognised ways of proving it (Idundun v Okumagba) include producing valid title documents, and a lawyer assembles them before money moves.
+2. Check consent. Transfers of land held under a statutory right of occupancy generally need consent under section 22 of the Land Use Act. A lawyer makes consent a condition of payment or completion.
+3. Control the money. Payment goes through the lawyer or into an account in the registered owner’s name, in stages tied to verified steps. Here the money reportedly went through a company account, not to the owners named on the documents. That is a red flag a lawyer would have raised before paying.
+4. If it goes wrong: a written demand, a report to the police or the EFCC backed by evidence of the false claims, and a civil claim to recover the money. The ACJA allows a criminal court to order compensation or restitution to a victim, and a lawyer asks for it expressly.
+
+Where the other side is weak:
+1. False pretences must be proved: the claim was false, it was known to be false, and money was obtained by it. Documents in other people’s names, plots never delivered and reliance on a job at the land authority are the kind of evidence that does that. A lawyer preserves messages, receipts and documents from the first day.
+2. A seller who cannot show a chain of title leading to himself cannot give good title, whatever he says.
+
+The wider law:
+Nigeria’s Money Laundering (Prevention and Prohibition) Act 2022 and the international FATF standards behind it push property transactions towards traceable payments and verified identities. That also protects buyers, because it leaves a paper trail that a lawyer can use if something goes wrong.`,
     sector: 'property',
     category: 'Property Law',
     title: 'Paid for Two Plots in Abuja, Got Forged Papers: How to Check Before You Pay',
@@ -251,6 +308,20 @@ Slow down. Fraud works on trust and urgency. A careful check before payment is c
   }),
   make({
     id: 'recording-deal-court-ruling-nigeria',
+    hook: "Have you been offered, or already signed, a music, film, fashion or sports deal?",
+    leverage: `What a lawyer can do:
+1. Negotiate before signing. A lawyer defines what the label can recoup, whether costs from one project can be recovered from another, how long the deal lasts, who controls extensions, and what the termination clause requires, including notice, timing and a chance to put matters right.
+2. Terminate properly. The court held the agreement still binding because it had not been ended in the way the agreement itself required. A lawyer follows the termination steps to the letter and records each one.
+3. Settle names and ownership at the start. Assigning rights in a stage name or master recordings is very different from licensing them. The court treated the artist’s attempt to register his professional names as trademarks as a breach, given the rights he had assigned. A lawyer clears who owns the name before any trademark application.
+4. Use interim relief with care. Orders restraining recording and performing decide who can work while a case runs. Courts apply the Kotoye v CBN test, and the record here shows orders granted and suspended over years of litigation. A lawyer weighs that risk before acting.
+5. Press for early mediation or arbitration, which a well-drafted dispute clause makes possible.
+
+Where each side is weak:
+1. For the artist: acting as though the deal had ended without following its termination steps, working through a new company, and seeking trademarks over names he had assigned.
+2. For the label: it can recover only what it can prove. The court awarded the unrecouped balance, which means accurate records of every expense are essential.
+
+The wider law:
+Nigeria is a party to the Berne Convention, so musicians’, filmmakers’ and designers’ rights are recognised in many other countries. Cross-border deals raise questions about which law and court apply, and a lawyer settles those in the contract.`,
     sector: 'entertainment',
     category: 'Entertainment Law',
     title: 'A Recording Deal Signed in 2016, a Court Ruling in 2026: What Artists and Labels Can Learn',
@@ -303,6 +374,20 @@ Keep clear records of every spend and send accounting statements on time. A labe
   }),
   make({
     id: 'small-business-brand-name-trademark-lagos',
+    hook: "Have you built a brand but never registered the name?",
+    leverage: `What a lawyer can do:
+1. Search, choose and file before launch. Section 9 of the Trade Marks Act requires a mark to be distinctive, so a lawyer steers you towards a name that can actually be protected, not a common phrase.
+2. File in every class where the brand operates. Here the eatery’s mark was in the class for food and drink while the bank’s was in the class for entertainment. That difference was a central fact.
+3. Protect the date. As the commentary on the judgment notes, section 22(2) of the Act treats the date of application as the date of registration. But a party has to prove it. A lawyer keeps the filing receipt and the Registry’s notification of acceptance and puts them before the court. The missing notification was a key weakness in the owner’s case.
+4. Watch the Trade Marks Journal and oppose conflicting applications within the opposition period.
+5. Plead in the alternative. The Supreme Court has held that the Federal High Court can hear passing off claims whether or not the mark is registered (Dike Geo Motors v Allied Signal), so a lawyer pleads infringement and passing off together.
+
+Where the other side is weak:
+1. The bank argued that the eatery’s application had been abandoned (section 22(4)) and that the phrase had no distinctiveness. A lawyer would have anticipated both arguments and answered them with documents.
+2. A mark that is common in everyday speech is weak against any user of the phrase. The time to learn that is before you spend money on the brand.
+
+The wider law:
+Nigeria is a member of the Paris Convention. If you plan to sell abroad, a lawyer can use the six-month priority period to file in other countries on the strength of your Nigerian filing date.`,
     sector: 'ip',
     category: 'Intellectual Property',
     title: 'A Lagos Eatery Owner Lost a Brand Fight: Why the Date You Register Your Trademark Matters',
@@ -347,6 +432,20 @@ Collect evidence of your use and theirs, with dates, and speak to a trademark la
   }),
   make({
     id: 'will-in-the-bank-estate-dispute-lagos',
+    hook: "Has someone in your family died, or have you never written a will?",
+    leverage: `What a lawyer can do:
+1. Draft a will that can withstand attack: the formalities of section 4(1) of the Lagos Wills Law 2015, independent witnesses, a clear attestation clause, and deposit with the Probate Registry with a receipt. Proof of deposit later answers claims that a will was forged or made up.
+2. Search before applying. Before anyone applies for letters of administration, a lawyer checks whether a will exists by asking the family, the person’s bank and lawyers, and the Probate Registry, and discloses what is found to the court.
+3. Use a caveat. A caveat stops a grant from being made while an objection is heard.
+4. Act if a will surfaces after a grant. A lawyer can ask the court to revoke the grant and to admit the will to probate.
+5. Prepare for a forgery allegation. Whoever alleges forgery has to prove it. Where the commission of a crime is directly in issue in a civil case, the Evidence Act 2011 (section 135) requires proof beyond reasonable doubt. A lawyer gathers witnesses to the signing, deposit records and handwriting evidence.
+
+Where the other side is weak:
+1. Anyone who obtained a grant on the basis that there was no will is exposed if one existed. Full disclosure to the court is a basic duty, and a grant obtained without it can be set aside.
+2. Those alleging forgery need real evidence. A bare accusation, however often repeated, is not proof.
+
+The wider law:
+Where assets or heirs are abroad, foreign probate rules apply and grants may need to be recognised or resealed in another country. A lawyer coordinates that, since a family that works it out early avoids paying twice.`,
     sector: 'estates',
     category: 'Wills and Probate',
     title: 'The Will in the Bank: How One Lagos Family Ended Up in Court Over a Father’s Estate',
@@ -397,6 +496,20 @@ Talk to a lawyer early. Mediation among relatives, with proper legal advice, can
   }),
   make({
     id: 'record-data-protection-fine-nigeria',
+    hook: "Does your business collect customers’ phone numbers, emails or ID details?",
+    leverage: `What a lawyer can do:
+1. Run a gap assessment against the Nigeria Data Protection Act 2023 and the NDPC’s directives, covering what data is held, why, on what lawful basis, for how long, and who can see it. Fixing gaps before a regulator asks is far cheaper than after.
+2. Sort out transfers abroad. A lawyer identifies the lawful mechanism for each transfer, whether adequacy, safeguards or consent, and documents the assessment.
+3. Put the structure in place: a data protection officer, impact assessments for risky processing, written contracts with every processor, and a privacy notice that is accurate.
+4. Prepare a breach protocol with named decision-makers and draft notices, so that the 72-hour notification to the NDPC can be met.
+5. Manage the regulator. When the NDPC writes, a lawyer makes sure the response is complete, on time and documented. In this case the fine was imposed for want of cooperation, which is often avoidable. If findings are wrong, a lawyer challenges them through the proper channels.
+
+Where the other side is weak:
+1. A regulator’s findings should rest on evidence. A business with records of lawful basis, consent logs and transfer assessments is in a far stronger position than one without.
+2. Even a defensible position is weakened by an unsatisfactory response. The investigation here started in 2024, and the response to the regulator was a central part of the outcome.
+
+The wider law:
+The NDPA draws on the European Union’s GDPR, so a business serving people in Europe may face GDPR as well. The ECOWAS Supplementary Act on Personal Data Protection (2010) also sets a regional standard that Nigeria is part of.`,
     sector: 'data-privacy',
     category: 'Data Protection',
     title: '₦766 Million for Getting Data Privacy Wrong: What a Big Fine Teaches Every Nigerian Business',
@@ -445,6 +558,21 @@ Do not ignore it. Collect your records and get legal advice before you reply.`,
   }),
   make({
     id: 'mother-maintenance-without-divorce-supreme-court',
+    hook: "Is your spouse or ex not supporting the children?",
+    leverage: `What a lawyer can do:
+1. Choose the right claim. After this decision, a wife and children can bring a standalone action for maintenance, education and welfare, without a divorce petition. A lawyer also advises whether a divorce petition should be filed at all.
+2. Ask for interim support at once. While a case runs, a lawyer can apply for temporary payments so that children are not left without support for years.
+3. Prove the money. A lawyer gathers evidence of the other parent’s means, such as employment, business and property, and of the children’s real costs, such as fees, rent, medical bills and food. Where needed, records can be obtained through court process.
+4. Aim for a recorded settlement. An agreement can be entered as a consent judgment, which is enforceable.
+5. Deal with technical objections immediately. In this case an objection about the form of the claim took nineteen years to resolve.
+
+Where the other side is weak:
+1. The husband argued that maintenance could only be claimed in a divorce petition. That failed in the Supreme Court, and a lawyer today would not run it.
+2. Parents’ duty to maintain their children is in the Child’s Rights Act, and the child’s best interests come first (section 1). Refusing support while relying on technicalities is a poor position.
+3. For a parent facing such a claim, the better advice is usually to negotiate a fair agreement early. It saves years of cost and the risk of an adverse ruling.
+
+The wider law:
+Nigeria is a party to the UN Convention on the Rights of the Child (article 3 on best interests, article 27 on parents’ responsibility and recovery of maintenance) and the African Charter on the Rights and Welfare of the Child. A lawyer can use them to support a claim.`,
     sector: 'family',
     category: 'Family Law',
     title: 'Nineteen Years for Her Children’s School Fees: You Do Not Need a Divorce to Claim Maintenance',
@@ -492,6 +620,19 @@ Get advice before you act. Each family is different, and what to ask the court f
   }),
   make({
     id: 'journalist-beaten-and-detained-ecowas-court',
+    hook: "Were you, or someone you know, arrested or hurt while exercising your rights?",
+    leverage: `What a lawyer can do:
+1. Match evidence to each right claimed. The privacy claim in this case failed because the evidence was not enough. A lawyer ties proof to every claim, and strengthens or drops the weak ones.
+2. Choose the forum. A fundamental rights application in the High Court under the 2009 Enforcement Rules is the usual route, and those Rules are not subject to the ordinary limitation periods. The ECOWAS Court is an alternative that individuals can use without first going through national courts, but it generally has a three-year time limit. A lawyer weighs speed, cost and remedies.
+3. Put the burden on the State. Section 45 of the Constitution allows restrictions on rights such as expression only where a law is reasonably justifiable in a democratic society for stated purposes such as public safety and order. The ECOWAS Court found that the State had not shown a lawful basis for the restrictions here.
+4. Set a realistic claim. The journalist asked for ₦500 million and was awarded ₦10 million. A lawyer sets a figure that matches proof and precedent, and also asks for non-money remedies such as a declaration and an apology.
+
+Where the other side is weak:
+1. The State must justify an arrest and any limit on expression. Here it did not.
+2. Force against a person covering a protest needs a lawful reason, and none was shown. Medical reports, video and witnesses make such claims hard to answer.
+
+The wider law:
+The ICCPR protects liberty (article 9), expression (article 19) and assembly (article 21), and the African Charter protects expression in article 9. The UN Basic Principles on the Use of Force and Firearms by Law Enforcement Officials also limit what officers may do. These give a lawyer international standards to place beside Nigerian law.`,
     sector: 'human-rights',
     category: 'Human Rights',
     title: 'Beaten and Detained While Covering a Protest: How a Nigerian Journalist Won at the ECOWAS Court',

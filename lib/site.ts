@@ -40,7 +40,7 @@ export const NAV = [
   { href: '/practice-areas', label: 'Practice Areas' },
   // Team and insights appear only once the firm has real profiles / articles (see lib/data).
   ...(ATTORNEYS.length ? [{ href: '/attorneys', label: 'Our Team' }] : []),
-  ...(INSIGHTS.length ? [{ href: '/insights', label: 'Insights' }] : []),
+  ...(INSIGHTS.length ? [{ href: '/insights', label: 'Why You Need a Good Lawyer' }] : []),
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Contact' },
 ];

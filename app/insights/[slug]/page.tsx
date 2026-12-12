@@ -56,17 +56,25 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         }} />
         <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24">
           <PageHeader
-            crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: i.category }]}
+            crumbs={[{ label: 'Home', href: '/' }, { label: 'Why You Need a Good Lawyer', href: '/insights/' }, { label: i.category }]}
             eyebrow={i.category} title={i.title}
           />
           <p className="mt-4 font-sans-legal text-xs text-[var(--text-muted)]">
             {SITE.name} · <time dateTime={i.iso}>{i.date}</time> · {i.readTime}
           </p>
+          <p className="mt-6 rounded-sm bg-[var(--bg-secondary)] px-4 py-3 font-sans-legal text-sm text-[var(--text-primary)]">
+            <strong className="mr-1 text-[var(--accent-gold)]">Does this sound like you?</strong>{i.hook}
+          </p>
           <p className="mt-8 border-l-2 border-[var(--accent-gold)] pl-4 font-sans-legal text-base font-light italic leading-relaxed text-[var(--text-primary)]">{i.abstract}</p>
           <p className="mt-6 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 font-sans-legal text-xs leading-relaxed text-[var(--text-secondary)]">
-            This article is based on publicly reported cases and incidents. We do not name private individuals, we describe allegations as allegations, and the sources are listed at the end. It explains the law in general terms and is not legal advice.
+            This article is based on publicly reported cases. We do not name private individuals, we describe allegations as allegations, and the sources are listed at the end. It explains in general terms what lawyers can do under the law. Every case turns on its own facts, and nothing here promises any outcome.
           </p>
           <div className="mt-8"><RichText text={i.content} /></div>
+
+          <section className="mt-12 rounded-sm border border-[var(--accent-gold)]/60 bg-[var(--bg-secondary)]/80 p-6 md:p-8">
+            <h2 className="font-cinzel text-xl font-bold text-[var(--accent-gold)]">Where a Lawyer Changes the Outcome</h2>
+            <div className="mt-4"><RichText text={i.leverage} /></div>
+          </section>
 
           {i.laws.length > 0 && (
             <section className="mt-10 rounded-sm border border-[var(--border-prominent)] bg-[var(--bg-secondary)]/80 p-6">
@@ -79,9 +87,9 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
 
           {area && (
             <section className="mt-8 rounded-sm border border-[var(--border-subtle)] p-6">
-              <h2 className="font-cinzel text-lg font-bold text-white">Need Help With This?</h2>
+              <h2 className="font-cinzel text-lg font-bold text-white">Talk to a Lawyer About Your Situation</h2>
               <p className="mt-2 font-sans-legal text-sm leading-relaxed text-[var(--text-secondary)]">
-                We advise on {area.title.toLowerCase()} matters. Tell us what has happened and we will explain your options.
+                Does your situation look like this one? Tell us what has happened and a lawyer will explain your options under the law.
               </p>
               <div className="mt-4 flex flex-col gap-3 sm:flex-row">
                 <Link href={ENQUIRY_HREF} className="rounded-sm bg-[var(--accent-gold)] px-5 py-3 text-center font-sans-legal text-xs font-bold uppercase tracking-wider text-[#0b0c10] hover:bg-[var(--accent-gold-light)]">Request a consultation</Link>

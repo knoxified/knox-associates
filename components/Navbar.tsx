@@ -66,7 +66,7 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden items-center gap-7 font-sans-legal text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)] lg:flex">
+        <div className="hidden items-center gap-7 font-sans-legal text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)] xl:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={linkCls(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>
               {n.label}
@@ -82,7 +82,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="rounded-sm border border-[var(--border-subtle)] p-2 text-[var(--text-primary)] lg:hidden"
+          className="rounded-sm border border-[var(--border-subtle)] p-2 text-[var(--text-primary)] xl:hidden"
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -93,7 +93,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 pb-6 pt-2 lg:hidden">
+        <div id="mobile-menu" className="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 pb-6 pt-2 xl:hidden">
           <ul className="flex flex-col font-sans-legal text-sm">
             {NAV.map((n) => (
               <li key={n.href}>

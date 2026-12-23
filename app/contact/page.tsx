@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { withSocial } from '../../lib/seo';
-import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import PageHeader from '../../components/PageHeader';
+import WhatsAppIcon from '../../components/WhatsAppIcon';
 import ContactForm from '../../components/ContactForm';
 import { SITE, whatsappHref } from '../../lib/site';
 
@@ -46,8 +47,10 @@ export default function ContactPage() {
 
             <div className="space-y-3 border-t border-[var(--border-subtle)] pt-6 font-sans-legal text-sm text-[var(--text-secondary)]">
               <a href={`tel:${SITE.phone.tel}`} className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><Phone className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.phone.display}</a>
-              <a href={`mailto:${SITE.email}`} className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><Mail className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.email}</a>
-              {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><MessageCircle className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />Chat on WhatsApp</a>}
+              {SITE.emails.map((e) => (
+                <a key={e} href={`mailto:${e}`} className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><Mail className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />{e}</a>
+              ))}
+              {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><WhatsAppIcon className="h-4 w-4 text-[#25D366]" />{SITE.phone.display}</a>}
               {SITE.hours && <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.hours}</p>}
             </div>
           </div>

@@ -13,10 +13,12 @@ export const SITE = {
   tagline: 'Barristers & Solicitors', // CLIENT
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://knox.associates').replace(/\/$/, ''), // CLIENT (domain)
   description:
-    'A full-service Nigerian law firm advising individuals and businesses on criminal, corporate, civil, property, entertainment, intellectual property, family and human rights matters, among others.', // CLIENT
-  phone: { display: '0808 108 6047', tel: '+2348081086047' }, // CLIENT: same number as WhatsApp; change if the firm has a separate office line
+    'Knox & Associates is a trusted law firm in Nigeria, providing a full range of legal services to individuals and businesses.', // CLIENT
+  phone: { display: '+234 808 108 6047', tel: '+2348081086047' }, // CLIENT: same number as WhatsApp; change if the firm has a separate office line
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP || '2348081086047').replace(/\D/g, ''), // CLIENT: digits only with country code, e.g. '2348012345678'. Set here or via the NEXT_PUBLIC_WHATSAPP build variable. Empty hides all WhatsApp buttons and the widget.
-  email: 'Info@knox.associates', // CLIENT
+  email: 'info@knox.associates', // CLIENT
+  // CLIENT: all three mailboxes must exist before launch.
+  emails: ['info@knox.associates', 'customer@knox.associates', 'principal@knox.associates'],
   careersEmail: 'Info@knox.associates', // CLIENT (shown on careers page; delivery address lives in wrangler.jsonc)
   // CLIENT: add the firm's office address(es) here once confirmed; every page hides the address until then.
   offices: [] as { id: string; city: string; label: string; address: string; region: string; mapQuery: string }[],

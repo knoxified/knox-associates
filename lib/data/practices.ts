@@ -24,7 +24,7 @@ export interface PracticeArea {
 export const PRACTICES: PracticeArea[] = [
   {
     id: 'criminal',
-    title: 'Criminal Law & Defence',
+    title: 'Criminal Law & Advocacy',
     summary: 'Representation for people who have been arrested, charged or investigated, from the police station through to trial and appeal.',
     handles: [
       'Advice and representation on arrest, detention and police invitation',
@@ -50,13 +50,12 @@ export const PRACTICES: PracticeArea[] = [
   },
   {
     id: 'corporate',
-    title: 'Corporate & Commercial Law',
-    summary: 'Legal support for starting, running and growing a business, including CAC registration, contracts, compliance and disputes between owners.',
+    title: 'Corporate Law',
+    summary: 'Legal support for starting, running and growing a business, including CAC registration, governance, compliance and matters between owners.',
     handles: [
       'Company, business name and incorporated trustees (NGO) registration with the CAC',
       'Annual returns and other CAC compliance filings',
       'Shareholder and partnership agreements',
-      'Commercial contracts, terms of service and vendor agreements',
       'Corporate governance and board advice',
       'Business sales, restructuring and investor documentation',
       'Regulatory compliance and licensing',
@@ -75,11 +74,32 @@ export const PRACTICES: PracticeArea[] = [
     icon: 'building',
   },
   {
-    id: 'civil',
-    title: 'Civil Litigation & Debt Recovery',
-    summary: 'Representation in civil disputes, including unpaid debts, tenancy problems, workplace claims and defamation.',
+    id: 'commercial',
+    title: 'Commercial Law',
+    summary: 'Advice on the contracts and dealings a business depends on, from supply and service agreements to commercial disputes.',
     handles: [
-      'Debt recovery, demand letters and enforcement of judgments',
+      'Commercial contracts, terms of service and vendor agreements',
+      'Supply, distribution, agency and franchise agreements',
+      'Contract review and negotiation',
+      'Consumer protection compliance',
+      'Commercial disputes and settlement',
+    ],
+    statutes: [
+      'Sale of Goods Act and state sale of goods laws',
+      'Federal Competition and Consumer Protection Act 2018 (FCCPA)',
+      'Arbitration and Mediation Act 2023',
+    ],
+    whoWeHelp: ['Traders and suppliers', 'Small and medium-sized businesses', 'Distributors and franchisees'],
+    faqs: [
+      { q: "Is a verbal business agreement binding?", a: "Many verbal agreements can be binding, but their terms are harder to prove, and some transactions must be in writing. Putting the agreement in writing before money or goods move is much safer." },
+    ],
+    icon: 'briefcase',
+  },
+  {
+    id: 'civil',
+    title: 'Civil Litigation',
+    summary: 'Representation in civil disputes, including tenancy problems, workplace claims and defamation.',
+    handles: [
       'Landlord and tenant matters: notices, recovery of premises, rent disputes',
       'Employment claims such as unlawful dismissal and unpaid wages or entitlements',
       'Defamation, including libel and slander',
@@ -93,12 +113,32 @@ export const PRACTICES: PracticeArea[] = [
       'State tenancy laws (for example the Lagos State Tenancy Law 2011)',
       'State defamation laws and High Court civil procedure rules',
     ],
-    whoWeHelp: ['Individuals owed money', 'Landlords and tenants', 'Employees and employers', 'Small businesses'],
+    whoWeHelp: ['Landlords and tenants', 'Employees and employers', 'Small businesses'],
     faqs: [
-      { q: "How do I recover money someone owes me?", a: "The usual route starts with a written demand, then negotiation, and if that fails a court claim. The right approach depends on the amount, any written agreement and the evidence you hold, so keep messages, receipts and agreements safe." },
       { q: "Can a landlord evict a tenant without notice?", a: "Generally, no. Landlords are normally required to give the proper notices and follow a legal process to recover premises. The rules differ by state and by type of tenancy, so get advice on your specific situation." },
     ],
     icon: 'scale',
+  },
+  {
+    id: 'debt-recovery',
+    title: 'Debt Recovery',
+    summary: 'Recovering money owed to individuals and businesses, through demand, negotiation and court action.',
+    handles: [
+      'Demand letters and negotiation',
+      'Repayment and settlement agreements',
+      'Court claims for unpaid debts, including summary procedures',
+      'Enforcement of judgments',
+    ],
+    statutes: [
+      'Sheriffs and Civil Process Act',
+      'High Court and Magistrate Court civil procedure rules',
+      'Limitation laws of the relevant state',
+    ],
+    whoWeHelp: ['Individuals owed money', 'Businesses with unpaid invoices', 'Lenders and cooperatives'],
+    faqs: [
+      { q: "How do I recover money someone owes me?", a: "The usual route starts with a written demand, then negotiation, and if that fails a court claim. The right approach depends on the amount, any written agreement and the evidence you hold, so keep messages, receipts and agreements safe." },
+    ],
+    icon: 'landmark',
   },
   {
     id: 'property',
@@ -127,7 +167,7 @@ export const PRACTICES: PracticeArea[] = [
   },
   {
     id: 'entertainment',
-    title: 'Entertainment & Sports Law',
+    title: 'Entertainment Law',
     summary: 'Contracts and rights protection for people in music, fashion, sports, the arts, e-gaming and film.',
     handles: [
       'Artist, management, record label and distribution agreements',

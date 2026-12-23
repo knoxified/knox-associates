@@ -16,7 +16,9 @@ const more = 'inline-flex items-center gap-2 font-sans-legal text-xs font-bold u
 
 const SITUATIONS: { text: string; area: string }[] = [
   { text: 'I or a relative has been arrested or invited by the police', area: 'criminal' },
-  { text: 'Someone owes me money, or I have a problem with a landlord or tenant', area: 'civil' },
+  { text: 'Someone owes me money', area: 'debt-recovery' },
+  { text: 'I have a problem with a landlord, tenant or employer', area: 'civil' },
+  { text: 'I have a business contract to draft, sign or enforce', area: 'commercial' },
   { text: 'I want to register a company, business name or NGO', area: 'corporate' },
   { text: 'I am buying, selling or leasing land or a house', area: 'property' },
   { text: 'I want to protect my brand name, logo, music or invention', area: 'ip' },
@@ -61,7 +63,7 @@ export default function HomePage() {
             {[
               { Icon: ShieldCheck, t: 'Confidential and professional', d: 'Your matter stays between you and us.' },
               { Icon: Scale, t: 'Plain-language advice', d: 'Clear options, not legal jargon.' },
-              { Icon: Clock, t: 'Easy to reach', d: 'WhatsApp, phone, email or the enquiry form.' },
+              { Icon: Clock, t: 'Easy to reach', d: 'Your one stop for legal advice, by WhatsApp, phone or email.' },
             ].map(({ Icon, t, d }) => (
               <li key={t} className="flex items-start gap-3 p-3">
                 <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold)]" aria-hidden="true" />

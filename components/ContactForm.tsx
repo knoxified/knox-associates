@@ -3,7 +3,6 @@
 import React, { useCallback, useState } from 'react';
 import { CheckCircle2, AlertCircle, Send, Loader2 } from 'lucide-react';
 import Turnstile, { TURNSTILE_SITE_KEY } from './Turnstile';
-import { PRACTICES } from '../lib/data/practices';
 import { SITE, FORM_DISCLAIMER } from '../lib/site';
 
 type Kind = 'enquiry' | 'careers';
@@ -80,32 +79,19 @@ export default function ContactForm({ kind = 'enquiry' }: { kind?: Kind }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div><label htmlFor={`${kind}-name`} className={label}>Full name *</label><input id={`${kind}-name`} name="name" required maxLength={120} autoComplete="name" className={field} /></div>
         <div><label htmlFor={`${kind}-email`} className={label}>Email *</label><input id={`${kind}-email`} name="email" type="email" required maxLength={200} autoComplete="email" className={field} /></div>
-        <div><label htmlFor={`${kind}-phone`} className={label}>Phone</label><input id={`${kind}-phone`} name="phone" type="tel" maxLength={40} autoComplete="tel" placeholder="+234 …" className={field} /></div>
-        {isCareers ? (
+        <div><label htmlFor={`${kind}-phone`} className={label}>{isCareers ? 'Phone' : 'Phone *'}</label><input required={!isCareers} id={`${kind}-phone`} name="phone" type="tel" maxLength={40} autoComplete="tel" placeholder="+234 …" className={field} /></div>
+        {isCareers && (
           <div>
             <label htmlFor="careers-role" className={label}>Role of interest</label>
             <select id="careers-role" name="role" className={field} defaultValue="pupillage">
               {ROLES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </div>
-        ) : (
-          <div>
-            <label htmlFor="enquiry-organization" className={label}>Organisation</label>
-            <input id="enquiry-organization" name="organization" maxLength={160} autoComplete="organization" className={field} />
-          </div>
         )}
       </div>
 
-      {isCareers ? (
+      {isCareers && (
         <div><label htmlFor="careers-education" className={label}>University &amp; qualification</label><input id="careers-education" name="education" maxLength={200} className={field} /></div>
-      ) : (
-        <div>
-          <label htmlFor="enquiry-practice" className={label}>Area of law</label>
-          <select id="enquiry-practice" name="practice" className={field} defaultValue="">
-            <option value="">General enquiry</option>
-            {PRACTICES.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
-          </select>
-        </div>
       )}
 
       <div>

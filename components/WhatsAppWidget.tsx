@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { MessageCircle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { SITE, whatsappHref } from '../lib/site';
 import { getPractice } from '../lib/data/practices';
+import WhatsAppIcon from './WhatsAppIcon';
 
 /**
  * Floating "Chat on WhatsApp" widget. Renders nothing until SITE.whatsapp is set.
@@ -80,7 +81,7 @@ export default function WhatsAppWidget() {
             onClick={dismissTeaser}
             className="mt-4 flex items-center justify-center gap-2 rounded-sm bg-[#25D366] px-4 py-3 font-sans-legal text-xs font-semibold uppercase tracking-wider text-[#0b0c10] hover:brightness-110"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Start chat
+            <WhatsAppIcon className="h-4 w-4" aria-hidden="true" /> Start chat
           </a>
           <p className="mt-3 font-sans-legal text-[11px] leading-snug text-[var(--text-muted)]">
             Messaging us does not create a lawyer–client relationship. Please avoid sending confidential details until we confirm we can act for you.
@@ -97,7 +98,7 @@ export default function WhatsAppWidget() {
         aria-label={open ? 'Close WhatsApp chat' : 'Chat with us on WhatsApp'}
         className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-[#0b0c10] shadow-xl transition hover:brightness-110"
       >
-        {open ? <X className="h-6 w-6" aria-hidden="true" /> : <MessageCircle className="h-7 w-7" aria-hidden="true" />}
+        {open ? <X className="h-6 w-6" aria-hidden="true" /> : <WhatsAppIcon className="h-7 w-7" aria-hidden="true" />}
       </button>
     </div>
   );

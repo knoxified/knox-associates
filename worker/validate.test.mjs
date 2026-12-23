@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validate, makeRef, PRACTICE_IDS } from './validate.js';
 
-const good = { name: 'Ada Obi', email: 'ada@example.com', message: 'We need help with a custody matter.', consent: 'on', practice: 'family' };
+const good = { name: 'Ada Obi', email: 'ada@example.com', message: 'We need help with a custody matter.', consent: 'on', practice: 'family', phone: '0808 108 6047' };
 
 test('accepts a valid enquiry', () => {
   const r = validate(good);
@@ -16,6 +16,10 @@ test('rejects bad email, short message, missing consent, unknown practice', () =
   assert.equal(validate({ ...good, message: 'hi' }).ok, false);
   assert.equal(validate({ ...good, consent: undefined }).ok, false);
   assert.equal(validate({ ...good, practice: 'hacking' }).ok, false);
+});
+
+test('enquiries need a phone number', () => {
+  assert.equal(validate({ ...good, phone: '' }).ok, false);
 });
 
 test('honeypot is rejected silently', () => {

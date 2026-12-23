@@ -25,8 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 // Hand-picked internal links between neighbouring areas (helps visitors and search engines).
 const RELATED: Record<string, string[]> = {
   criminal: ['human-rights', 'civil', 'family'],
-  corporate: ['ip', 'property', 'data-privacy'],
-  civil: ['property', 'corporate', 'criminal'],
+  corporate: ['commercial', 'ip', 'property', 'data-privacy'],
+  civil: ['property', 'debt-recovery', 'criminal'],
+  commercial: ['corporate', 'debt-recovery', 'ip'],
+  'debt-recovery': ['civil', 'commercial', 'property'],
   property: ['civil', 'estates', 'corporate'],
   entertainment: ['ip', 'corporate', 'civil'],
   ip: ['entertainment', 'corporate', 'data-privacy'],

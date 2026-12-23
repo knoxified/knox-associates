@@ -4,7 +4,7 @@ export interface Faq { q: string; a: string }
 export const FAQS: Faq[] = [
   {
     q: 'What areas of law do you handle?',
-    a: 'We handle criminal, corporate and commercial, civil and debt recovery, property, entertainment and sports, intellectual property, wills and probate, data protection, family and human rights matters. The list is not exhaustive, so if your matter is not listed, please ask.',
+    a: 'We handle criminal, corporate, commercial, civil litigation, debt recovery, property, entertainment, intellectual property, wills and probate, data protection, family and human rights matters. The list is not exhaustive, so if your matter is not listed, please ask.',
   },
   {
     q: 'How do I get started?',

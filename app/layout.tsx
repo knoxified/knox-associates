@@ -6,7 +6,7 @@ import MobileActionBar from '../components/MobileActionBar';
 import WhatsAppWidget from '../components/WhatsAppWidget';
 import { PRACTICES } from '../lib/data/practices';
 
-const TITLE = `${SITE.name} | Criminal, Corporate, Property & Family Lawyers in Nigeria`;
+const TITLE = `${SITE.name} | Law Firm`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

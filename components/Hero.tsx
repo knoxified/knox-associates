@@ -13,7 +13,7 @@ export default function Hero() {
         <div className="mx-auto max-w-4xl space-y-8 text-center">
           <Image src="/logo-mark.webp" alt={`${SITE.name} emblem`} width={360} height={389} priority className="mx-auto h-28 w-auto sm:h-36" />
           <div className="inline-flex flex-wrap items-center justify-center gap-2 border-b border-[var(--border-prominent)] pb-3 font-sans-legal text-xs text-[var(--text-secondary)]">
-            <span className="font-cinzel font-semibold uppercase tracking-widest text-[var(--accent-gold)]">{SITE.name}</span>
+            <span className="font-cinzel font-semibold uppercase tracking-widest text-[var(--accent-gold)]">{SITE.name} Law Firm</span>
             <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1 font-medium text-[var(--text-primary)]">
               <MapPin className="h-3 w-3 text-[var(--accent-gold)]" aria-hidden="true" />
@@ -22,12 +22,12 @@ export default function Hero() {
           </div>
 
           <h1 className="font-cinzel text-4xl font-bold leading-[1.15] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
-            Trusted Legal Counsel. <br />
+            Trusted Counsel. <br />
             <span className="font-playfair font-normal italic text-[var(--accent-gold)]">Clear, Practical Advice.</span>
           </h1>
 
           <p className="mx-auto max-w-2xl font-sans-legal text-base font-light leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            {SITE.description}
+            A full-service law firm advising individuals and businesses on matters including, but not limited to, those listed below.
           </p>
 
           <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-sans-legal text-xs text-[var(--text-primary)] sm:text-sm">

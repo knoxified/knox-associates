@@ -2,7 +2,7 @@
 /** Pure validation for the contact endpoint, kept separate so it can be unit tested. */
 
 export const PRACTICE_IDS = new Set([
-  '', 'criminal', 'corporate', 'civil', 'property', 'entertainment', 'ip', 'estates',
+  '', 'criminal', 'corporate', 'commercial', 'civil', 'debt-recovery', 'property', 'entertainment', 'ip', 'estates',
   'data-privacy', 'family', 'human-rights',
 ]); // keep in sync with lib/data/practices.ts (a test enforces this)
 
@@ -31,6 +31,7 @@ export function validate(body) {
   const role = oneLine(b.role, 40);
 
   if (name.length < 2) return { ok: false, error: 'Please enter your name.' };
+  if (kind === 'enquiry' && oneLine(b.phone, 40).replace(/\D/g, '').length < 7) return { ok: false, error: 'Please enter your phone number.' };
   if (!EMAIL.test(email)) return { ok: false, error: 'Please enter a valid email address.' };
   if (message.length < 10) return { ok: false, error: 'Please tell us a little more in your message.' };
   if (b.consent !== 'on' && b.consent !== true) return { ok: false, error: 'Please tick the consent box.' };

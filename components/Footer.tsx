@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { MapPin, Phone, Mail, Linkedin, Instagram, Facebook, Twitter } from 'lucide-react';
 import { SITE, NAV, whatsappHref } from '../lib/site';
 import { PRACTICES } from '../lib/data/practices';
+import WhatsAppIcon from './WhatsAppIcon';
 
 const SOCIALS = [
   { key: 'linkedin', label: 'LinkedIn', Icon: Linkedin },
@@ -66,8 +67,10 @@ export default function Footer() {
           ))}
           <div className="space-y-2">
             <a href={`tel:${SITE.phone.tel}`} className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><Phone className="h-3.5 w-3.5 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.phone.display}</a>
-            <a href={`mailto:${SITE.email}`} className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><Mail className="h-3.5 w-3.5 text-[var(--accent-gold)]" aria-hidden="true" />{SITE.email}</a>
-            {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--accent-gold)]">WhatsApp us</a>}
+            {SITE.emails.map((e) => (
+              <a key={e} href={`mailto:${e}`} className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><Mail className="h-3.5 w-3.5 text-[var(--accent-gold)]" aria-hidden="true" />{e}</a>
+            ))}
+            {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[var(--accent-gold)]"><WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />{SITE.phone.display}</a>}
           </div>
         </div>
       </div>

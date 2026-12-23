@@ -9,12 +9,12 @@ import { SITE } from '../../lib/site';
 
 export const metadata: Metadata = withSocial({
   title: 'About the Firm',
-  description: `About ${SITE.name}: a full-service Nigerian law firm advising individuals and businesses across criminal, corporate, civil, property, entertainment, intellectual property, family and human rights matters.`,
+  description: `About ${SITE.name}: a full-service Nigerian law firm advising individuals and businesses on matters including, but not limited to, those listed on our practice areas page.`,
   alternates: { canonical: '/about/' },
 });
 
 const VALUES = [
-  { Icon: Scale, title: 'Sound, practical advice', body: 'We explain where you stand under Nigerian law, what your options are and what each is likely to involve, in plain language.' },
+  { Icon: Scale, title: 'Practical advice', body: 'We will explain where you stand under Nigerian law and give you the best possible option, in plain language.' },
   { Icon: ShieldCheck, title: 'Integrity and confidentiality', body: 'We hold what you tell us in confidence and act within the Rules of Professional Conduct for Legal Practitioners in Nigeria.' },
   { Icon: MessageCircle, title: 'Easy to reach', body: 'You can start a conversation on WhatsApp, by phone, by email or through our enquiry form, whichever suits you.' },
   { Icon: Users, title: 'One firm for many needs', body: 'From a tenancy dispute to a company registration or a custody matter, you do not need to look for a new firm each time.' },
@@ -34,8 +34,8 @@ export default function AboutPage() {
           />
           <div className="mt-12 max-w-3xl space-y-5 font-sans-legal text-sm leading-relaxed text-[var(--text-secondary)]">
             <p>
-              {SITE.name} is a law firm that does not limit itself to one niche. Our practice covers criminal law, corporate and commercial work,
-              civil disputes and debt recovery, property, entertainment and sports, intellectual property, wills and probate, data protection,
+              {SITE.name} is a law firm that does not limit itself to one niche. Our practice covers criminal law, corporate law, commercial law,
+              civil disputes and debt recovery, property, entertainment, intellectual property, wills and probate, data protection,
               family law and human rights, and we are glad to discuss matters outside that list.
             </p>
             <p>

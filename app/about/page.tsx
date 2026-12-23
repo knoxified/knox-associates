@@ -16,7 +16,7 @@ export const metadata: Metadata = withSocial({
 const VALUES = [
   { Icon: Scale, title: 'Practical advice', body: 'We will explain where you stand under Nigerian law and give you the best possible option, in plain language.' },
   { Icon: ShieldCheck, title: 'Integrity and confidentiality', body: 'We hold what you tell us in confidence and act within the Rules of Professional Conduct for Legal Practitioners in Nigeria.' },
-  { Icon: MessageCircle, title: 'Easy to reach', body: 'You can start a conversation on WhatsApp, by phone, by email or through our enquiry form, whichever suits you.' },
+  { Icon: MessageCircle, title: 'Easy to reach', body: 'Your one stop for legal advice, by WhatsApp, phone, email or our enquiry form.' },
   { Icon: Users, title: 'One firm for many needs', body: 'From a tenancy dispute to a company registration or a custody matter, you do not need to look for a new firm each time.' },
 ];
 

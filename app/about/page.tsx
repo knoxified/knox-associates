@@ -34,7 +34,7 @@ export default function AboutPage() {
           />
           <div className="mt-12 max-w-3xl space-y-5 font-sans-legal text-sm leading-relaxed text-[var(--text-secondary)]">
             <p>
-              {SITE.name} is a law firm that does not limit itself to one niche. Our practice covers criminal law, corporate law, commercial law,
+              {SITE.name} is a Nigerian law firm built on trusted counsel and clear, practical advice. We do not limit ourselves to one niche. Our practice covers criminal law, corporate law, commercial law,
               civil disputes and debt recovery, property, entertainment, intellectual property, wills and probate, data protection,
               family law and human rights, and we are glad to discuss matters outside that list.
             </p>

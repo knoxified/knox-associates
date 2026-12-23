@@ -28,6 +28,15 @@ const SITUATIONS: { text: string; area: string }[] = [
   { text: 'My rights have been violated, or my data has been misused', area: 'human-rights' },
 ];
 
+const SCENARIOS = [
+  { title: 'You have paid for land', body: 'The seller has your money, and now another person says the land is theirs. A title check before paying is far cheaper than a court case after.' },
+  { title: 'The police have invited you', body: 'You are not sure why, or what to say. Speak to a lawyer before you make a statement.' },
+  { title: 'A friend will not repay you', body: 'You have chats and transfer receipts but no written agreement. You may still have a claim, and how you ask for the money matters.' },
+  { title: 'You are about to sign', body: 'A record deal, a job offer or a business contract looks exciting. Read what you are giving away before your signature is on it.' },
+  { title: 'Your landlord wants you out', body: 'The locks are changed or the notice is very short. Tenants have rights, and so do landlords. Know yours before you act.' },
+  { title: 'A loved one has died', body: 'The family is already arguing over the house and the accounts. Early advice can keep grief from becoming a long dispute.' },
+];
+
 const STEPS = [
   { n: '01', title: 'Tell us what is happening', body: 'Message us on WhatsApp, call, email or use the enquiry form. A few lines is enough to start.' },
   { n: '02', title: 'We review and advise', body: 'We look at your matter, tell you whether we can act, and explain your options in plain language.' },
@@ -61,7 +70,7 @@ export default function HomePage() {
         <section aria-label="Why clients choose us" className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
           <ul className="mx-auto grid max-w-7xl gap-px px-4 py-6 font-sans-legal text-xs text-[var(--text-secondary)] sm:grid-cols-3 sm:px-6 lg:px-8">
             {[
-              { Icon: ShieldCheck, t: 'Confidential and professional', d: 'Your matter stays between you and us.' },
+              { Icon: ShieldCheck, t: 'Confidential and professional', d: 'Your matter stays between you and us. What you tell us is handled with care and discretion.' },
               { Icon: Scale, t: 'Plain-language advice', d: 'Clear options, not legal jargon.' },
               { Icon: Clock, t: 'Easy to reach', d: 'Your one stop for legal advice, by WhatsApp, phone or email.' },
             ].map(({ Icon, t, d }) => (
@@ -188,7 +197,15 @@ export default function HomePage() {
               </div>
               <Link href="/insights" className={more}>All insights <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {SCENARIOS.map((x) => (
+                <div key={x.title} className="border-l-2 border-[var(--accent-gold)] pl-5">
+                  <h3 className="font-cinzel text-base font-bold text-white">{x.title}</h3>
+                  <p className="mt-2 font-sans-legal text-sm leading-relaxed text-[var(--text-secondary)]">{x.body}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
               {latest.map((i) => (
                 <Link key={i.id} href={`/insights/${i.id}/`} className="group flex flex-col justify-between gap-4 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/80 p-6 transition-colors hover:border-[var(--accent-gold)]">
                   <div className="space-y-3">
